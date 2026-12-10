@@ -10,7 +10,7 @@ param(
 # VERSAO DO SCRIPT (aparece na tela e no log, ajuda a
 # identificar qual build gerou um relatorio especifico)
 # ---------------------------------------------------
-$ScriptVersion = 'v2.4 (2026-08-26)'
+$ScriptVersion = 'v2.5 (2026-12-10)'
 
 # ---------------------------------------------------
 # CONFIGURACAO PARA USO VIA LINK (GITHUB)
@@ -249,17 +249,17 @@ $Opcionais = @(
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Instalador Multi-Modos Winget PRO - GUI"
-    Height="850" Width="960"
+    Height="850" Width="960" MinHeight="420" MinWidth="700"
     WindowStartupLocation="CenterScreen"
     Background="#1E1E1E"
     FontFamily="Segoe UI">
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="4*" MinHeight="200"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="160"/>
+            <RowDefinition Height="*" MinHeight="70" MaxHeight="160"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -1004,4 +1004,14 @@ $Window.Add_Closing({
 # ---------------------------------------------------
 # EXIBIR JANELA
 # ---------------------------------------------------
+# Ajusta o tamanho a area util da tela (descontando a barra de tarefas)
+$Work = [System.Windows.SystemParameters]::WorkArea
+$Window.MaxHeight = $Work.Height
+$Window.MaxWidth  = $Work.Width
+$Window.Height = [Math]::Min(850, $Work.Height - 10)
+$Window.Width  = [Math]::Min(960, $Work.Width - 10)
+$Window.WindowStartupLocation = 'Manual'
+$Window.Left = $Work.Left + [Math]::Max(0, ($Work.Width - $Window.Width) / 2)
+$Window.Top  = $Work.Top + [Math]::Max(0, ($Work.Height - $Window.Height) / 2)
+
 $Window.ShowDialog() | Out-Null
