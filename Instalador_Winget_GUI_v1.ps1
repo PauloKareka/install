@@ -315,6 +315,7 @@ $Opcionais = @(
                 <StackPanel Margin="10">
                     <TextBlock Text="Estas ferramentas abrem em uma janela separada do PowerShell, direto da fonte oficial de cada projeto. Nenhuma acao e feita sem voce confirmar dentro da propria ferramenta."
                                Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,15" FontSize="12"/>
+                    <Button Name="BtnToolMAS" Content="MAS - Microsoft Activation Scripts" Height="36" Margin="0,0,0,8" HorizontalAlignment="Left" Width="320" FontSize="13"/>
                     <Button Name="BtnToolCTT" Content="Chris Titus Tech - WinUtil" Height="36" Margin="0,0,0,8" HorizontalAlignment="Left" Width="320" FontSize="13"/>
                     <Button Name="BtnToolWinScript" Content="WinScript - Otimizacao Completa" Height="36" Margin="0,0,0,8" HorizontalAlignment="Left" Width="320" FontSize="13"/>
                     <Button Name="BtnToolWinhance" Content="Winhance - Windows Enhancement Utility" Height="36" Margin="0,0,0,8" HorizontalAlignment="Left" Width="320" FontSize="13"/>
@@ -388,6 +389,7 @@ $BtnSelAllPrincipal   = $Window.FindName('BtnSelAllPrincipal')
 $BtnClearPrincipal    = $Window.FindName('BtnClearPrincipal')
 $BtnSelAllOpcionais   = $Window.FindName('BtnSelAllOpcionais')
 $BtnClearOpcionais    = $Window.FindName('BtnClearOpcionais')
+$BtnToolMAS           = $Window.FindName('BtnToolMAS')
 $BtnToolCTT           = $Window.FindName('BtnToolCTT')
 $BtnToolWinScript     = $Window.FindName('BtnToolWinScript')
 $BtnToolWinhance      = $Window.FindName('BtnToolWinhance')
@@ -549,6 +551,7 @@ function Start-ExternalTool {
     Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm '$Url' | iex`""
 }
 
+$BtnToolMAS.Add_Click({ Start-ExternalTool -Url 'https://get.activated.win' })
 $BtnToolCTT.Add_Click({ Start-ExternalTool -Url 'https://christitus.com/win' })
 $BtnToolWinScript.Add_Click({ Start-ExternalTool -Url 'https://winscript.cc/irm' })
 $BtnToolWinhance.Add_Click({ Start-ExternalTool -Url 'https://get.winhance.net' })
